@@ -81,7 +81,7 @@ const toNewPatientEntry = (object: unknown): NewPatientEntry => {
 };
 
 export const parseNewEntry = (object: unknown): NewEntry => {
-  return newEntrySchema.parse(object) as NewEntry;
+  return newEntrySchema.parse(object);
 };
 
 export default toNewPatientEntry;
