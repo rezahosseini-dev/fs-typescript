@@ -1,5 +1,9 @@
-import type { NewPatientEntry } from "./types.ts";
-import { Gender } from "./types.ts";
+import {
+  Gender,
+  newEntrySchema,
+  type NewEntry,
+  type NewPatientEntry,
+} from "./types.ts";
 
 const isString = (text: unknown): text is string => {
   return typeof text === "string" || text instanceof String;
@@ -74,6 +78,10 @@ const toNewPatientEntry = (object: unknown): NewPatientEntry => {
   }
 
   throw new Error("Some fields are missing");
+};
+
+export const parseNewEntry = (object: unknown): NewEntry => {
+  return newEntrySchema.parse(object) as NewEntry;
 };
 
 export default toNewPatientEntry;
